@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>致小霖同学 · 3D 粒子玫瑰与圣诞树</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="loading">正在凝聚星尘粒子，请稍候...</div>
+
+  <canvas id="gl-canvas"></canvas>
+
+  <aside id="letter-panel" aria-label="致小霖同学">
+    <div id="letter-track"></div>
+  </aside>
+
+  <header id="tree-greeting">
+    <div class="title">Merry Christmas</div>
+    <div class="subtitle">愿你的每一个冬天，都有温暖的光</div>
+  </header>
+
+  <nav id="dock" aria-label="场景切换">
+    <button id="btn-rose" class="dock-btn active" type="button">🌹 玫瑰花束</button>
+    <button id="btn-tree" class="dock-btn" type="button">🎄 圣诞树</button>
+    <button id="btn-lights" class="dock-btn hidden" type="button">💡 切换彩灯</button>
+    <button id="btn-replay" class="dock-btn" type="button">✨ 重播凝聚</button>
+  </nav>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

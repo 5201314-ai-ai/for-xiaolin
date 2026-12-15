@@ -1,0 +1,212 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 58% 50%, #150b12 0%, #07070c 55%, #040407 100%);
+  color: #ffd44e;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#gl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+/* 左侧金黄色华文行楷滚动信件 */
+#letter-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: clamp(270px, 31vw, 500px);
+  height: 100vh;
+  z-index: 2;
+  overflow: hidden;
+  padding: 0 22px 0 32px;
+  pointer-events: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+#letter-panel.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-24px);
+}
+
+#letter-track {
+  position: relative;
+  will-change: transform;
+  padding-top: 84px;
+  padding-bottom: 240px;
+}
+
+.letter-title {
+  font-family: "STXingkai", "华文行楷", "Xingkai SC", "Ma Shan Zheng", "KaiTi", "STKaiti", serif;
+  font-size: clamp(26px, 2.3vw, 38px);
+  line-height: 1.45;
+  color: #ffea84;
+  text-shadow: 0 0 12px rgba(255, 200, 70, 0.35), 1px 1px 2px rgba(92, 66, 14, 0.85);
+  margin-bottom: 18px;
+  letter-spacing: 0.04em;
+}
+
+.letter-para {
+  font-family: "STXingkai", "华文行楷", "Xingkai SC", "Ma Shan Zheng", "KaiTi", "STKaiti", serif;
+  font-size: clamp(19px, 1.55vw, 27px);
+  line-height: 1.65;
+  color: #ffd44e;
+  text-shadow: 0 0 8px rgba(255, 196, 64, 0.25), 1px 1px 2px rgba(92, 66, 14, 0.85);
+  text-indent: 2em;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+/* 圣诞树模式右上角 Merry Christmas 祝福语 */
+#tree-greeting {
+  position: fixed;
+  top: 28px;
+  right: 36px;
+  z-index: 3;
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#tree-greeting.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#tree-greeting .title {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: clamp(28px, 3vw, 44px);
+  color: #f6ce8e;
+  text-shadow: 0 0 18px rgba(255, 206, 120, 0.38);
+  letter-spacing: 0.03em;
+}
+
+#tree-greeting .subtitle {
+  margin-top: 8px;
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: #e6d5bc;
+  letter-spacing: 0.08em;
+}
+
+/* 底部悬浮玻璃态场景切换栏（空闲时自动淡化不遮挡画面） */
+#dock {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(16, 16, 24, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 224, 150, 0.18);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  opacity: 0.52;
+  transition: opacity 0.3s ease;
+}
+
+#dock:hover, #dock:focus-within {
+  opacity: 1;
+}
+
+.dock-btn {
+  appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: transparent;
+  color: #e6dcc8;
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.dock-btn:hover {
+  background: rgba(255, 220, 140, 0.14);
+  color: #ffea9e;
+}
+
+.dock-btn.active {
+  background: linear-gradient(135deg, rgba(255, 198, 92, 0.32), rgba(255, 118, 140, 0.32));
+  color: #fff2c2;
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 145, 0.36);
+}
+
+.dock-btn.hidden {
+  display: none;
+}
+
+/* 加载提示 */
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #050508;
+  color: #ffdf8c;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  transition: opacity 0.45s ease;
+}
+
+#loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 手机竖屏自适应：信件居于底部柔和半透明区，上方完整展示 3D 花束/圣诞树 */
+@media (max-width: 768px) {
+  #letter-panel {
+    top: auto;
+    bottom: 66px;
+    left: 0;
+    width: 100vw;
+    height: 36vh;
+    padding: 0 20px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
+  }
+  #tree-greeting {
+    top: 16px;
+    right: 18px;
+  }
+  #dock {
+    bottom: 12px;
+    gap: 4px;
+    padding: 5px 7px;
+  }
+  .dock-btn {
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+}
