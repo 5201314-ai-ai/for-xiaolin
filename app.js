@@ -75,7 +75,9 @@ const LETTER_SPEED = 24.0; // px/sec
 
 function getXShift() {
   const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-  if (currentScene === "rose" && showLetter && aspect >= 1.25) return 0.12;
+  if (currentScene === "rose" && showLetter && aspect >= 1.15) {
+    return window.innerHeight <= 540 ? -0.26 : -0.20;
+  }
   return 0.0;
 }
 
