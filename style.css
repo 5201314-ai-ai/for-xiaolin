@@ -1,9 +1,10 @@
 @font-face {
   font-family: "XingkaiCustom";
-  src: url("./fonts/xingkai.woff2") format("woff2");
+  src: url("./fonts/xingkai.woff2?v=3") format("woff2"),
+       url("./fonts/xingkai.ttf?v=3") format("truetype");
   font-weight: normal;
   font-style: normal;
-  font-display: swap;
+  font-display: block;
 }
 
 * {
