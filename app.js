@@ -42,7 +42,7 @@ initLetterDom();
 const engine = new ParticleWebGLEngine(canvas);
 
 let showLetter = true;
-let showBox = true;
+let showBox = false;
 let rotatePaused = false;
 
 let yaw = -0.18;
